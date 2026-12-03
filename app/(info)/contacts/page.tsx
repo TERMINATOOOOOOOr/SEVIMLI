@@ -1,10 +1,14 @@
 import type { Metadata } from 'next'
 import { getT } from '@/lib/lang-server'
+import type { Lang } from '@/lib/i18n'
 import InfoArticle, { type InfoSection } from '@/components/InfoArticle'
 
-export const metadata: Metadata = { title: 'Контакты · Aloqa' }
+export async function generateMetadata(): Promise<Metadata> {
+  const { lang } = await getT()
+  return { title: content[lang].title }
+}
 
-const content: Record<string, { title: string; subtitle: string; sections: InfoSection[] }> = {
+const content: Record<Lang, { title: string; subtitle: string; sections: InfoSection[] }> = {
   ru: {
     title: 'Контакты',
     subtitle: 'Мы на связи каждый день с 9:00 до 21:00 (Ташкент).',
@@ -26,7 +30,7 @@ const content: Record<string, { title: string; subtitle: string; sections: InfoS
       },
       {
         h: 'Адрес',
-        p: ['г. Ташкент, Узбекистан.', 'Пункт выдачи и шоурум откроются позже — следите за новостями в сообществе.'],
+        p: ['г. Ташкент, Узбекистан.'],
       },
     ],
   },
@@ -51,7 +55,32 @@ const content: Record<string, { title: string; subtitle: string; sections: InfoS
       },
       {
         h: 'Manzil',
-        p: ["Toshkent sh., O'zbekiston.", "Topshirish punkti va shourum keyinroq ochiladi — hamjamiyatdagi yangiliklarni kuzatib boring."],
+        p: ["Toshkent sh., O'zbekiston."],
+      },
+    ],
+  },
+  en: {
+    title: 'Contact us',
+    subtitle: 'We are available every day from 9:00 to 21:00 (Tashkent time).',
+    sections: [
+      {
+        h: 'Customer care',
+        p: [
+          '- Telegram: @sevimli_uz',
+          '- Email: hello@sevimli.uz',
+          'We reply on Telegram and by email during working hours. If you have a complaint about an order, we pass it on to the shop and help you reach an agreement.',
+        ],
+      },
+      {
+        h: 'Sellers and partners',
+        p: [
+          '- Email: partners@sevimli.uz',
+          'Want to sell on SEVIMLI? Tap “Become a seller” on the sign-in page and fill in your shop details. We add the “verified shop” badge after checking your documents. Listing is currently free.',
+        ],
+      },
+      {
+        h: 'Address',
+        p: ['Tashkent, Uzbekistan.'],
       },
     ],
   },

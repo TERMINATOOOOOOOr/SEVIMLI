@@ -1,10 +1,14 @@
 import type { Metadata } from 'next'
 import { getT } from '@/lib/lang-server'
+import type { Lang } from '@/lib/i18n'
 import InfoArticle, { type InfoSection } from '@/components/InfoArticle'
 
-export const metadata: Metadata = { title: 'Помощь · Yordam' }
+export async function generateMetadata(): Promise<Metadata> {
+  const { lang } = await getT()
+  return { title: content[lang].title }
+}
 
-const content: Record<string, { title: string; subtitle: string; sections: InfoSection[] }> = {
+const content: Record<Lang, { title: string; subtitle: string; sections: InfoSection[] }> = {
   ru: {
     title: 'Помощь',
     subtitle: 'Ответы на вопросы, которые нам задают чаще всего.',
@@ -118,6 +122,64 @@ const content: Record<string, { title: string; subtitle: string; sections: InfoS
       {
         h: 'Savollar qoldimi?',
         p: ["Telegramda yozing: @sevimli_uz — tez va odamiy javob beramiz."],
+      },
+    ],
+  },
+  en: {
+    title: 'Help',
+    subtitle: 'Answers to the questions we hear most often.',
+    sections: [
+      {
+        h: 'Is SEVIMLI a shop?',
+        p: [
+          'No. SEVIMLI is a marketplace, like Uzum: shops and salons open their storefronts here and sell directly. We don’t sell or deliver products ourselves. We provide a convenient ordering service and a lively community, and we mark verified shops with a badge.',
+        ],
+      },
+      {
+        h: 'Who am I buying from, and who is responsible for my order?',
+        p: [
+          'A specific shop. Its name is shown on the product card and in your order. The shop is responsible for quality, delivery and returns. If there is a dispute, the platform acts as a mediator: it passes your complaint to the shop and helps you reach an agreement.',
+        ],
+      },
+      {
+        h: 'How can I make sure cosmetics are original?',
+        p: [
+          'The “100% original” mark is given to products from shops that have confirmed the products’ origin to SEVIMLI with documents; the platform administrator turns it on. Check for yourself too: the product card shows the expiry date. When you receive the order, compare it and the batch code on the box and the bottle.',
+        ],
+      },
+      {
+        h: 'Why do prices differ between shops?',
+        p: [
+          'Each shop sets its own prices, and the platform makes them easy to compare. A price that looks too low is a reason to be careful: ask the seller about the product’s origin right on the product page and look for the “100% original” mark.',
+        ],
+      },
+      {
+        h: 'How do I place an order?',
+        p: [
+          'Add a product to your cart from the catalog, from search or straight from a community post, then enter your address and choose how to pay. You can see the order status in your profile, and the shop takes care of delivery.',
+        ],
+      },
+      {
+        h: 'How do I book a salon?',
+        p: [
+          'Open the salon’s page and choose a service, date and time. The salon will confirm your booking by phone or message, and you’ll see it in your profile. Cancellations and changes follow the salon’s rules.',
+        ],
+      },
+      {
+        h: 'How does the loyalty card work?',
+        p: [
+          'You earn points for every completed order from any shop on the platform: 1 point for every 1,000 UZS, plus a level bonus from +1% (Bronze) to +5% (Platinum). For now, points only accumulate; soon you’ll be able to use them to pay for purchases.',
+        ],
+      },
+      {
+        h: 'How do I become a seller?',
+        p: [
+          'Tap “Become a seller” in your profile, fill in your shop details and upload your products. We add the “verified shop” badge and the “100% original” mark after checking your documents. Listing is currently free.',
+        ],
+      },
+      {
+        h: 'Still have questions?',
+        p: ['Message us on Telegram at @sevimli_uz — we’re happy to help.'],
       },
     ],
   },

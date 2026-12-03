@@ -1,10 +1,14 @@
 import type { Metadata } from 'next'
 import { getT } from '@/lib/lang-server'
+import type { Lang } from '@/lib/i18n'
 import InfoArticle, { type InfoSection } from '@/components/InfoArticle'
 
-export const metadata: Metadata = { title: 'Политика конфиденциальности · Maxfiylik siyosati' }
+export async function generateMetadata(): Promise<Metadata> {
+  const { lang } = await getT()
+  return { title: content[lang].title }
+}
 
-const content: Record<string, { title: string; subtitle: string; sections: InfoSection[] }> = {
+const content: Record<Lang, { title: string; subtitle: string; sections: InfoSection[] }> = {
   ru: {
     title: 'Политика конфиденциальности',
     subtitle: 'Редакция от 15 сентября 2026 года.',
@@ -123,6 +127,67 @@ const content: Record<string, { title: string; subtitle: string; sections: InfoS
         h: "7. O'zgarishlar",
         p: [
           "Siyosatni yangilashimiz mumkin; dolzarb versiya doim shu sahifada e'lon qilinadi. Muhim o'zgarishlar haqida ilovada yoki e-mail orqali xabar beramiz.",
+        ],
+      },
+    ],
+  },
+  en: {
+    title: 'Privacy policy',
+    subtitle: 'Version of 15 September 2026. This translation is provided for convenience; the Russian version prevails.',
+    sections: [
+      {
+        h: '1. General provisions',
+        p: [
+          'This Policy explains how the SEVIMLI platform (the “Platform”) collects, uses and protects users’ personal data. Data is processed in accordance with the Law of the Republic of Uzbekistan “On Personal Data” (No. ZRU-547 of 02.07.2019, as amended).',
+          'The personal data operator is the SEVIMLI team (Tashkent). The legal entity’s details will be published on this page once it is registered. Contact for data questions: privacy@sevimli.uz.',
+          'You give consent to data processing when you register and when you place an order (with a separate checkbox). You can withdraw your consent at any time.',
+        ],
+      },
+      {
+        h: '2. What data we collect',
+        p: [
+          '- Your name and contact details (phone, email) provided at registration.',
+          '- Your delivery address and order history.',
+          '- Salon bookings and the content of your community posts.',
+          '- Technical data: cookies, IP address and device type, used to run the site and for statistics.',
+        ],
+      },
+      {
+        h: '3. Why we use it',
+        p: [
+          '- To fulfil and deliver orders.',
+          '- To run your account, the loyalty program and the community.',
+          '- To send order status notifications (Telegram, SMS, email).',
+          '- To improve the service and protect against fraud.',
+          'We do not sell personal data or share it with third parties for advertising. Data is shared only with the shop fulfilling your order, delivery services and payment providers, and only to the extent needed to complete the order.',
+        ],
+      },
+      {
+        h: '4. Storage and protection',
+        p: [
+          'Data is stored in a secure Supabase cloud database (EU data center, Frankfurt) with encryption in transit and at rest. Cross-border transfer complies with Article 27-1 of the Law (countries with adequate protection, standard contractual clauses). We do not collect biometric data or other special categories of data. Access is limited to staff who need it for their work. We do not store payment card data; it is processed by certified payment providers.',
+          'Retention period: for as long as your account exists, and afterwards to the extent required by law (for example, order data for accounting).',
+        ],
+      },
+      {
+        h: '5. Your rights',
+        p: [
+          '- Request a copy of your data.',
+          '- Correct inaccurate data in your profile.',
+          '- Delete your account and data (except data we are required to keep by law).',
+          '- Withdraw consent to processing by writing to privacy@sevimli.uz.',
+        ],
+      },
+      {
+        h: '6. Cookies',
+        p: [
+          'Cookies are needed to sign in, keep your cart and remember your interface language. You can turn them off in your browser settings, but some features will stop working.',
+        ],
+      },
+      {
+        h: '7. Changes',
+        p: [
+          'We may update this Policy; the current version is always published on this page. We will notify you of significant changes in the app or by email.',
         ],
       },
     ],

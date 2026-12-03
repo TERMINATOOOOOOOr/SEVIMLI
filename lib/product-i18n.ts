@@ -51,10 +51,10 @@ const PRODUCT_UZ: Record<string, { name?: string; desc?: string }> = {
   p34: { name: "Satin choyshab to'plami, yevro", desc: "Premium satin, 4 jildli. O'ngmaydi, g'ijimlanmaydi." },
   p35: { name: '«Samarkand» gilami 160×230', desc: 'Sharqona naqshli gilam, kalta pat, oson tozalanadi.' },
   p36: { name: "Keramik idishlar to'plami, 12 predmet", desc: "4 kishilik ovqatlanish to'plami: tarelkalar, salat idishlari, krujkalar." },
-  p37: { name: 'Omega-3 1000 mg, 60 kapsula', desc: 'Yuqori tozalikdagi baliq moyi. Yurak, teri va soch uchun.' },
-  p38: { name: 'Soch va tirnoq vitaminlari, 30 tab.', desc: "Biotin, rux va selen. Bir oylik kurs — mustahkam tirnoq va yaltiroq soch uchun." },
+  p37: { name: 'Omega-3 1000 mg, 60 kapsula', desc: 'Yuqori tozalikdagi baliq moyi. Teri va soch uchun. Dori vositasi emas.' },
+  p38: { name: 'Soch va tirnoq vitaminlari, 30 tab.', desc: "Biotin, rux va selen. Bir oylik kurs — mustahkam tirnoq va yaltiroq soch uchun. Dori vositasi emas." },
   p39: { name: 'Sezgir teri uchun dorixona kremi', desc: 'Hidsiz dermokosmetika, teri baryerini tiklaydi. 50 ml.' },
-  p40: { name: 'D3 vitamini 2000 XB, 90 kapsula', desc: 'Immunitet va kayfiyat uchun. Kuniga 1 kapsuladan.' },
+  p40: { name: 'D3 vitamini 2000 XB, 90 kapsula', desc: 'D3 vitamini, kuniga 1 kapsula. Dori vositasi emas.' },
   p41: { name: "Tog' asali, 0,5 kg", desc: "Shu yilgi hosildan natural tog' asali. Shakar va qo'shimchalarsiz." },
   p42: { name: 'Pushti pomidor, 1 kg', desc: 'Toshkent viloyati fermalaridan mavsumiy pushti pomidor. Shirin, seret.' },
   p43: { name: "Ko'k choy №95, 200 g", desc: "Klassik o'zbek ko'k choyi, yirik barg." },
@@ -106,10 +106,10 @@ const PRODUCT_EN: Record<string, { name?: string; desc?: string }> = {
   p34: { name: 'Euro satin bedding set', desc: 'Premium satin, four pieces. Fade- and wrinkle-resistant.' },
   p35: { name: '“Samarkand” rug, 160×230 cm', desc: 'Oriental pattern with a low pile for easy cleaning.' },
   p36: { name: 'Ceramic dinnerware set, 12 pcs', desc: 'Service for four: plates, salad bowls and mugs.' },
-  p37: { name: 'Omega-3 1000 mg, 60 capsules', desc: 'High-purity fish oil. 60 capsules.' },
-  p38: { name: 'Hair and nail vitamins, 30 tablets', desc: 'Biotin, zinc and selenium for a one-month course.' },
+  p37: { name: 'Omega-3 1000 mg, 60 capsules', desc: 'High-purity fish oil. For skin and hair. Not a medicine.' },
+  p38: { name: 'Hair and nail vitamins, 30 tablets', desc: 'Biotin, zinc and selenium. A one-month course for strong nails and shiny hair. Not a medicine.' },
   p39: { name: 'Pharmacy cream for sensitive skin', desc: 'Fragrance-free dermocosmetic cream to support the skin barrier. 50 ml.' },
-  p40: { name: 'Vitamin D3 2000 IU, 90 capsules', desc: '90 capsules. Take one per day as directed on the package.' },
+  p40: { name: 'Vitamin D3 2000 IU, 90 capsules', desc: 'Vitamin D3, one capsule a day. Not a medicine.' },
   p41: { name: 'Mountain honey, 0.5 kg', desc: 'Natural mountain honey from this year’s harvest, with no added sugar.' },
   p42: { name: 'Pink tomatoes, 1 kg', desc: 'Seasonal tomatoes from farms in Tashkent region.' },
   p43: { name: 'Uzbek green tea No. 95, 200 g', desc: 'Classic Uzbek loose-leaf green tea.' },
@@ -202,10 +202,81 @@ const SHOP_EN: Record<string, string> = {
   s9: 'Market-style farm goods: honey, nuts and seasonal fruit. Same-day delivery.',
 }
 
+/** Названия в базе → демо-ключи: на проде у товаров и магазинов UUID, а переводы лежат по демо-ключам. */
+const DEMO_KEY_BY_NAME: Record<string, string> = {
+  'COSRX Advanced Snail 96 Mucin Power Essence': 'k1',
+  'Beauty of Joseon Relief Sun SPF50+ PA++++': 'k2',
+  'Anua Heartleaf 77% Soothing Toner': 'k3',
+  'SOME BY MI AHA-BHA-PHA 30 Days Miracle Toner': 'k4',
+  'Torriden DIVE-IN Low Molecular Hyaluronic Serum': 'k5',
+  'medicube Zero Pore Pad 2.0': 'k6',
+  'numbuzin No.3 Skin Softening Serum': 'k7',
+  'ROUND LAB 1025 Dokdo Toner': 'k8',
+  'Платье миди «Aurora»': 'p1',
+  'Костюм двойка «Milano»': 'p2',
+  'Сумка кожаная «Bella»': 'p3',
+  'Сыворотка с витамином C': 'p4',
+  'Палетка теней «Nude 12»': 'p5',
+  'Набор кистей для макияжа': 'p6',
+  'Комплект белья «Роза»': 'p7',
+  'Пижама шёлковая': 'p8',
+  'Комбинезон для новорождённых': 'p9',
+  'Развивающий коврик': 'p10',
+  'Плед вязаный «Cozy»': 'p11',
+  'Набор свечей ароматических': 'p12',
+  'Массаж расслабляющий, 60 мин': 'p13',
+  'Маникюр + покрытие гель-лак': 'p14',
+  'Блузка шёлковая «Ivory»': 'p15',
+  'Юбка плиссе «Nilufar»': 'p16',
+  'Туфли лодочки «Grace»': 'p17',
+  'Кроссовки белые «Street»': 'p18',
+  'Пальто осеннее «Tashkent»': 'p19',
+  'Платок шёлковый «Atlas»': 'p20',
+  'Тушь для ресниц Volume Pro': 'p21',
+  'Крем для рук с маслом ши': 'p22',
+  'Парфюм «Oud Rose» 50 мл': 'p23',
+  'Набор тканевых масок, 10 шт': 'p24',
+  'Ромпер шёлковый «Zaytun»': 'p25',
+  'Пижама льняная «Tinch»': 'p26',
+  'Макияж вечерний': 'p27',
+  'Укладка + уход для волос': 'p28',
+  'Конструктор деревянный, 60 дет.': 'p29',
+  'Платье детское праздничное': 'p30',
+  'Плед детский плюшевый': 'p31',
+  'Игрушка мягкая «Зайка»': 'p32',
+  'Ваза керамическая «Oq gul»': 'p33',
+  'Постельное бельё сатин, евро': 'p34',
+  'Ковёр «Samarkand» 160×230': 'p35',
+  'Набор посуды керамика, 12 предм.': 'p36',
+  'Омега-3 1000 мг, 60 капсул': 'p37',
+  'Витамины для волос и ногтей, 30 таб.': 'p38',
+  'Крем аптечный для чувствительной кожи': 'p39',
+  'Витамин D3 2000 МЕ, 90 капсул': 'p40',
+  'Мёд горный, 0,5 кг': 'p41',
+  'Помидоры розовые, 1 кг': 'p42',
+  'Чай зелёный №95, 200 г': 'p43',
+  'Гранаты сезонные, 1 кг': 'p44',
+  'Lola Boutique': 's1',
+  'Zebo Cosmetics': 's2',
+  'Nozanin Lingerie': 's3',
+  'Malika Beauty Salon': 's4',
+  'Bebi Kids': 's5',
+  'Uy Home Decor': 's6',
+  'Seoul Beauty': 's7',
+  'Salomat Pharm': 's8',
+  'Yashil Bozor': 's9',
+}
+
+/** Демо-ключ товара или магазина: свой id в демо-режиме, иначе — по названию из базы. */
+function demoKey(id: string, name?: string): string {
+  return DEMO_KEY_BY_NAME[name ?? ''] ?? id
+}
+
 /** Название товара на текущем языке. */
 export function productName(p: { id: string; name: string }, lang: Lang): string {
-  if (lang === 'en') return PRODUCT_EN[p.id]?.name ?? PRODUCT_EN_BY_NAME[p.name]?.name ?? p.name
-  return lang === 'uz' ? (PRODUCT_UZ[p.id]?.name ?? p.name) : p.name
+  const k = demoKey(p.id, p.name)
+  if (lang === 'en') return PRODUCT_EN[k]?.name ?? PRODUCT_EN_BY_NAME[p.name]?.name ?? p.name
+  return lang === 'uz' ? (PRODUCT_UZ[k]?.name ?? p.name) : p.name
 }
 
 /** Описание товара на текущем языке. */
@@ -214,8 +285,9 @@ export function productDesc(
   lang: Lang,
 ): string | null {
   const base = p.description ?? null
-  if (lang === 'en') return PRODUCT_EN[p.id]?.desc ?? PRODUCT_EN_BY_NAME[p.name ?? '']?.desc ?? base
-  return lang === 'uz' ? (PRODUCT_UZ[p.id]?.desc ?? base) : base
+  const k = demoKey(p.id, p.name)
+  if (lang === 'en') return PRODUCT_EN[k]?.desc ?? PRODUCT_EN_BY_NAME[p.name ?? '']?.desc ?? base
+  return lang === 'uz' ? (PRODUCT_UZ[k]?.desc ?? base) : base
 }
 
 const CITY_UZ: Record<string, string> = {
@@ -259,10 +331,11 @@ export function countryName(country: string, lang: Lang): string {
 
 /** Описание магазина на текущем языке. */
 export function shopDesc(
-  s: { id: string; description?: string | null },
+  s: { id: string; name?: string; description?: string | null },
   lang: Lang,
 ): string | null {
   const base = s.description ?? null
-  if (lang === 'en') return SHOP_EN[s.id] ?? base
-  return lang === 'uz' ? (SHOP_UZ[s.id] ?? base) : base
+  const k = demoKey(s.id, s.name)
+  if (lang === 'en') return SHOP_EN[k] ?? base
+  return lang === 'uz' ? (SHOP_UZ[k] ?? base) : base
 }

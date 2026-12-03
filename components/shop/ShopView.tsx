@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { BadgeCheck, MapPin, AtSign, CalendarPlus } from 'lucide-react'
 import type { Shop, Product, Review } from '@/lib/types'
 import { categoryEmoji, categoryLabel } from '@/lib/categories'
-import { shopDesc } from '@/lib/product-i18n'
+import { cityName, shopDesc } from '@/lib/product-i18n'
 import { useLang } from '@/components/LangProvider'
 import { cn } from '@/lib/utils'
 import Thumb from '@/components/ui/Thumb'
@@ -51,7 +51,7 @@ export default function ShopView({
           <div className="mt-3 flex flex-wrap items-center gap-4">
             <StarRating value={shop.rating} count={shop.reviews_count} />
             <span className="flex items-center gap-1 text-sm text-neutral-500">
-              <MapPin size={14} /> {shop.city}
+              <MapPin size={14} /> {cityName(shop.city, lang)}
             </span>
             {shop.instagram && (
               <a

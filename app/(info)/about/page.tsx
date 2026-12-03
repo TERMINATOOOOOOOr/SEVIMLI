@@ -1,10 +1,14 @@
 import type { Metadata } from 'next'
 import { getT } from '@/lib/lang-server'
+import type { Lang } from '@/lib/i18n'
 import InfoArticle, { type InfoSection } from '@/components/InfoArticle'
 
-export const metadata: Metadata = { title: 'О нас · Biz haqimizda' }
+export async function generateMetadata(): Promise<Metadata> {
+  const { lang } = await getT()
+  return { title: content[lang].title }
+}
 
-const content: Record<string, { title: string; subtitle: string; sections: InfoSection[] }> = {
+const content: Record<Lang, { title: string; subtitle: string; sections: InfoSection[] }> = {
   ru: {
     title: 'О нас',
     subtitle: 'SEVIMLI — маркетплейс и сообщество для женщин Узбекистана.',
@@ -72,6 +76,39 @@ const content: Record<string, { title: string; subtitle: string; sections: InfoS
         p: [
           "Toshkentdan boshlaymiz. Yetkazib berish shartlarini har bir do'kon o'zi belgilaydi.",
         ],
+      },
+    ],
+  },
+  en: {
+    title: 'About us',
+    subtitle: 'SEVIMLI is a marketplace and community for women in Uzbekistan.',
+    sections: [
+      {
+        p: [
+          'SEVIMLI is a platform where shops and salons open their storefronts, much like on Uzum, and shoppers choose them together with a lively women’s community. We don’t sell or deliver anything ourselves: you buy each product from a specific shop and book each service with a specific salon. Our job is to make choosing easy and trusting safe.',
+          'It started with a simple observation: millions of women in Uzbekistan already ask each other for shopping advice in groups and chats, but they can’t buy with confidence there. Communities have the trust but no shelf; big marketplaces have the shelf but no trust. SEVIMLI brings the two together.',
+        ],
+      },
+      {
+        h: 'How it works',
+        p: [
+          '- Shops join the platform and run their own storefronts: products, prices and delivery. Verified shops carry a badge.',
+          '- Beauty salons take online bookings through the platform.',
+          '- The community is the heart of SEVIMLI: reviews, questions and tips from women. Like a product in a review? Buy it in one tap right from the feed.',
+          '- One loyalty card works across all shops on the platform: you earn points for every completed order.',
+        ],
+      },
+      {
+        h: 'What we do as a platform',
+        p: [
+          '- We check shop documents: verified shops get a badge, and products with confirmed origin get the “100% original” mark.',
+          '- Ratings can’t be bought: reviews and ratings on the platform are not for sale.',
+          '- If something goes wrong, we help the buyer and the shop reach an agreement.',
+        ],
+      },
+      {
+        h: 'Where we operate',
+        p: ['We are starting in Tashkent. Each shop sets its own delivery terms.'],
       },
     ],
   },
